@@ -1,0 +1,40 @@
+name: 取数
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: qushu, cancel-in-progress: true }
+jobs:
+  ji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, matrix: { s: [yao, badian] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONPATH=tools/qushu python3 tools/qushu/${{ matrix.s }}.py
+      - uses: actions/upload-artifact@v4
+        with: { name: "q-${{ matrix.s }}", path: out, retention-days: 7, compression-level: 6 }
+  qinhe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONPATH=tools/qushu python3 tools/qushu/qinhe.py ${{ matrix.i }} 12
+      - uses: actions/upload-artifact@v4
+        with: { name: "q-qinhe-${{ matrix.i }}", path: out, retention-days: 7, compression-level: 6 }
+  cun:
+    needs: [ji, qinhe]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: raw, merge-multiple: true }
+      - run: |
+          ls -la raw; du -sh raw
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan raw-data; git rm -rfq --cached .
+          mkdir -p data/raw && mv raw/* data/raw/
+          gzip -9 data/raw/*.json
+          git add -f data/raw; git commit -qm raw; git push -f origin raw-data
