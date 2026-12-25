@@ -2,7 +2,7 @@
 import ch
 
 # 蛋白质分类树（疆域的大洲与郡县就是它）
-ch.save("protein_class.json", ch.page("protein_class", {}, key="protein_classes"))
+ch.save("protein_class.json", ch.page("protein_classification", {}, key="protein_classifications"))
 
 # 全部靶点（人的 + 其他，机制表里会引用到病原体靶点）
 tg = ch.page("target", {}, key="targets")

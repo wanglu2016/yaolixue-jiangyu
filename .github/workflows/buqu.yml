@@ -1,0 +1,27 @@
+name: 补取
+on:
+  workflow_dispatch:
+    inputs:
+      script: { description: "tools/qushu 下的脚本名（不带 .py）", required: true, default: "badian" }
+      args: { description: "参数", required: false, default: "" }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONPATH=tools/qushu python3 tools/qushu/${{ inputs.script }}.py ${{ inputs.args }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "b-${{ inputs.script }}", path: out, retention-days: 7, compression-level: 6 }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin raw-data || true
+          if git rev-parse --verify origin/raw-data >/dev/null 2>&1; then
+            git checkout -B raw-data origin/raw-data
+          else
+            git checkout --orphan raw-data; git rm -rfq --cached .
+          fi
+          mkdir -p data/raw && cp out/*.json data/raw/ && gzip -9f data/raw/*.json
+          git add -f data/raw && git commit -qm "补取 ${{ inputs.script }}" && git push -f origin raw-data
