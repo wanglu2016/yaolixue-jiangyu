@@ -1,0 +1,21 @@
+.tywen{max-width:960px}
+.card{border-top:1.5px solid var(--mo);padding:18px 0 26px;margin:0}
+.card h2{font:400 25px/1.35 var(--song);margin:0 0 3px}
+.card h2 .no{font:400 11.5px/1 var(--hei);color:var(--zhu);letter-spacing:.16em;display:block;margin-bottom:8px}
+.card .eq{font:400 14px/1.7 var(--hei);color:var(--mo2);margin:2px 0 10px;letter-spacing:.01em}
+.card .eq i{font-style:normal;color:var(--mo);font-weight:700}
+.card .wrap{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:18px;align-items:start}
+.card canvas{display:block;width:100%;height:auto;background:transparent}
+.ctrls{display:flex;flex-direction:column;gap:11px;padding-top:2px}
+.ctrl{font:400 12.5px/1.5 var(--hei);color:var(--mo2)}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
+.ctrl b{font-weight:400;color:var(--mo);font-variant-numeric:tabular-nums}
+.ctrl input[type=range]{width:100%;accent-color:var(--zhu);margin:0}
+.ctrl .seg{display:flex;width:100%}
+.ctrl .seg button{flex:1;height:26px;font-size:12.5px}
+.out{font:400 13px/1.75 var(--song);color:var(--mo);margin:12px 0 0;border-top:1px solid var(--xian2);padding-top:9px}
+.out b{color:var(--zhu);font-weight:400}
+.card p.say{margin:10px 0 0;font-size:14.5px;line-height:1.8}
+@media(max-width:760px){.card .wrap{grid-template-columns:minmax(0,1fr)}.ctrls{padding-top:0}}
+.card .body p{margin:0 0 11px;font-size:14.5px;line-height:1.85}
+.card canvas{margin:6px 0 14px}

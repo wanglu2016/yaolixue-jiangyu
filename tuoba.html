@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>【不良反应】脱靶 · 药理学疆域图</title>
+<meta name="description" content="没有一个药只打一个靶。拖动浓度，看它从只碰一个，到见谁碰谁。">
+<meta property="og:title" content="【不良反应】脱靶">
+<meta property="og:description" content="没有一个药只打一个靶。拖动浓度，看它从只碰一个，到见谁碰谁。">
+<meta property="og:image" content="assets/preview-tuoba.jpg">
+<meta name="theme-color" content="#f2eee3">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-p="脱靶">
+<div id="sheet">
+<div class="app">
+  <div id="bar">
+    <label class="f"><span>浓度</span>
+      <input id="in-c" type="range" min="-1" max="5" step=".02" value="1.3" aria-label="游离药物浓度" style="width:150px">
+      <b id="lb-c" class="num" style="font-weight:400;min-width:86px"></b></label>
+    <span class="f"><span>横轴</span>
+      <span class="seg" id="sg-x" role="group" aria-label="排法">
+        <button data-v="p" aria-pressed="true">按结合强弱</button>
+        <button data-v="c" aria-pressed="false">按蛋白种类</button>
+      </span></span>
+    <label class="chk"><input type="checkbox" id="ck-mk" checked> 标出作用机制靶</label>
+  </div>
+  <div id="stage">
+    <canvas id="map" aria-label="一个药打中的所有靶点"></canvas>
+    <div id="head">
+      <h1>【不良反应】</h1>
+      <div class="big">脱靶</div>
+      <p id="sub"></p>
+    </div>
+    <div id="legend"></div>
+    <div class="zoom">
+      <button id="z-in" aria-label="放大">＋</button>
+      <button id="z-out" aria-label="缩小">－</button>
+      <button id="z-re">全图</button>
+    </div>
+  </div>
+  <div id="strip">
+    <div class="side">
+      <button id="play" aria-pressed="false" aria-label="把浓度从低到高放一遍">
+        <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+      </button>
+      <span class="lnk" id="lk-rel" role="button" tabindex="0" aria-pressed="false">按主靶折算</span>
+    </div>
+    <canvas id="axis" aria-label="浓度越高，被占住的靶越多"></canvas>
+  </div>
+  <aside id="panel">
+    <div id="find">
+      <input id="q" type="search" placeholder="找一个药：氟西汀、伊马替尼、氯丙嗪" autocomplete="off" aria-label="搜索药物">
+      <ul id="ac" hidden></ul>
+    </div>
+    <div id="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="0">此药</button>
+      <button role="tab" aria-selected="false" data-t="1">榜</button>
+      <button role="tab" aria-selected="false" data-t="2">说明</button>
+    </div>
+    <div id="pages"></div>
+  </aside>
+</div>
+</div>
+<script src="assets/d-tuoba.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/tuoba.js"></script>
+</body>
+</html>

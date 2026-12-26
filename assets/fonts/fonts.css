@@ -1,0 +1,5 @@
+/* 按本站用字裁剪的 Noto CJK，许可见 fonts/OFL.txt */
+@font-face{font-family:'YSong';font-style:normal;font-weight:400;font-display:swap;src:url('serif-r.woff2') format('woff2')}
+@font-face{font-family:'YSong';font-style:normal;font-weight:700;font-display:swap;src:url('serif-b.woff2') format('woff2')}
+@font-face{font-family:'YHei';font-style:normal;font-weight:400;font-display:swap;src:url('sans-r.woff2') format('woff2')}
+@font-face{font-family:'YHei';font-style:normal;font-weight:700;font-display:swap;src:url('sans-b.woff2') format('woff2')}

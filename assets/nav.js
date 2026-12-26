@@ -13,6 +13,7 @@
   const sheet = document.getElementById("sheet") || document.body;
   sheet.insertBefore(nav, sheet.firstChild);
 
+  if (document.querySelector(".app")) document.body.classList.add("fit");
   const zhe = document.createElement("div"); zhe.id = "zhe"; zhe.setAttribute("aria-hidden", "true");
   const tou = document.createElement("div"); tou.id = "tou"; tou.setAttribute("aria-hidden", "true");
   // 背面透过来的字：说明书末尾那些没人看的部分
@@ -20,5 +21,6 @@
     "【执行标准】《中华人民共和国药典》二〇二六年版二部。【批准文号】国药准字 H00000000。" +
     "【注意事项】请将本品放在儿童不能接触的地方。如有疑问请咨询医师或药师。本品性状发生改变时禁止使用。" +
     "【药物相互作用】如与其他药物同时使用可能会发生药物相互作用，详情请咨询医师或药师。").repeat(14);
-  document.body.appendChild(zhe); document.body.appendChild(tou);
+  document.body.appendChild(zhe);
+  sheet.insertBefore(tou, sheet.firstChild);
 })();

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>源码与数据 · 药理学疆域图</title>
+<meta name="description" content="药理学疆域图的数据来源、许可、做法，以及怎么自己重做一遍。">
+<meta property="og:title" content="源码与数据 · 药理学疆域图">
+<meta property="og:description" content="数据来源、许可、做法，以及怎么自己重做一遍。">
+<meta property="og:image" content="assets/preview.jpg">
+<meta name="theme-color" content="#f2eee3">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-p="">
+<div id="sheet">
+<div class="wen">
+  <h1>源码与数据</h1>
+  <p class="lead">一张摊开的药品说明书。六页，各讲药理学的一件事。
+  全部数据、脚本和这几页的源码都在
+  <a href="https://github.com/wanglu2016/yaolixue-jiangyu">GitHub</a> 上。</p>
+
+  <section>
+    <h2><span class="no">其 一</span>六页各是什么</h2>
+    <table class="t">
+      <tr><th>页</th><th>说明书上的那一栏</th><th>它回答的问题</th></tr>
+      <tr><td><a href="index.html">疆域</a></td><td>【药理毒理】</td><td>四千多个上市药，各自打在哪个分子上？放大能看见每一粒药真实的结构式。</td></tr>
+      <tr><td><a href="quliu.html">去留</a></td><td>【药代动力学】</td><td>一千三百个药在人身上实测的清除率与分布容积。点一个，算出它的血药浓度曲线。</td></tr>
+      <tr><td><a href="tuoba.html">脱靶</a></td><td>【不良反应】</td><td>拖动浓度，看一个药从只碰一个靶，到见谁碰谁。</td></tr>
+      <tr><td><a href="yuanliu.html">源流</a></td><td>【成份】</td><td>三百四十多样东西的家谱：罂粟、柳皮、染料、霉、毒气、蛇毒。</td></tr>
+      <tr><td><a href="tuiyan.html">推演</a></td><td>【用法用量】</td><td>十条药理学方程，在浏览器里现算。</td></tr>
+      <tr><td><a href="dutu.html">读图</a></td><td>【注意事项】</td><td>从这些数据里算出来的十二件事，以及这些图读不出什么。</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">其 二</span>数据从哪里来</h2>
+    <table class="t">
+      <tr><th>用在哪</th><th>来源</th><th>许可</th></tr>
+      <tr><td>药、靶点、作用机制、适应症、蛋白质分类、结合强度</td>
+          <td><a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a>（欧洲生物信息研究所），2026 年 12 月经其 REST 接口取得</td>
+          <td>CC BY-SA 3.0</td></tr>
+      <tr><td>人体静脉给药的药代动力学参数（1352 个化合物）</td>
+          <td>Lombardo F, Berellini G, Obach RS.《Trend Analysis of a Database of Intravenous Pharmacokinetic Parameters in Humans for 1352 Drug Compounds》，<i>Drug Metab Dispos</i> 2018;46:1466–1477</td>
+          <td>论文补充材料，学术引用</td></tr>
+      <tr><td>二维结构式的坐标</td><td>由 SMILES 经 <a href="https://www.rdkit.org/">RDKit</a> 计算</td><td>BSD 3-Clause</td></tr>
+      <tr><td>药名中文对照、靶点中文名、源流家谱</td><td>本项目手写，见 <code>data/</code></td><td>CC BY 4.0</td></tr>
+      <tr><td>中文字体</td><td><a href="https://github.com/notofonts/noto-cjk">Noto Serif SC / Noto Sans SC</a>，按本站用字裁剪</td><td>SIL Open Font License 1.1</td></tr>
+    </table>
+    <p class="note">ChEMBL 采用 CC BY-SA 3.0，因此本项目中由它派生的数据文件
+    （<code>data/jiangyu.csv</code>、<code>data/yaowu.csv</code>、<code>data/tuoba.csv</code>、<code>assets/d-jiangyu*.js</code>、
+    <code>assets/d-tuoba.js</code>、<code>assets/d-dutu.js</code>）同样以 CC BY-SA 3.0 提供。
+    代码采用 MIT，手写的文字与数据采用 CC BY 4.0。</p>
+  </section>
+
+  <section>
+    <h2><span class="no">其 三</span>怎么自己重做一遍</h2>
+    <p>取数要联网访问 ChEMBL，放在 GitHub Actions 上跑（<code>.github/workflows/qushu.yml</code>，手动触发）。
+    结果推到 <code>raw-data</code> 分支。然后在本地：</p>
+    <pre style="font:12.5px/1.8 ui-monospace,Menlo,Consolas,monospace;background:#ece5d5;padding:12px 14px;overflow:auto;border-left:2px solid var(--mo3)">git clone -b raw-data https://github.com/wanglu2016/yaolixue-jiangyu raw
+pip install rdkit pandas openpyxl numpy pillow fonttools brotli
+
+python3 tools/jiangyu.py raw/data/raw          # 主图
+python3 tools/fenzi.py tools/_jiangyu-mols.json d-jiangyu-fz.js
+python3 tools/quliu.py &lt;Lombardo 的 xlsx&gt;       # 去留
+python3 tools/fenzi.py tools/_quliu-mols.json d-quliu-fz.js
+python3 tools/tuoba.py raw/data/raw            # 脱靶
+python3 tools/yuanliu.py                       # 源流
+python3 tools/dutu.py raw/data/raw             # 读图（要先跑完上面几个）
+python3 tools/zhi.py                           # 纸纹
+python3 tools/zitifonts.py                     # 字体裁剪</pre>
+    <p>各脚本的说明写在文件开头。<code>data/</code> 下的 CSV 是给人看的同一份数据，可以直接用表格软件打开。</p>
+  </section>
+
+  <section>
+    <h2><span class="no">其 四</span>这张图的样子</h2>
+    <p>药品说明书是一张薄纸，折了好几道，印得很便宜，背面的字会透过来。这几页就照着它做：
+    纸纹是程序生成的，折痕是真的按三折对折排的，背面透印的是说明书末尾那些没人看的段落。
+    页名用的是说明书自己的栏目名，【】里那些。</p>
+    <p>颜色当作专色油墨处理：画布用 <code>multiply</code> 叠在纸上，淡色是网点百分比而不是透明度，
+    所以叠起来会像套印一样变暗，而不是发灰。</p>
+    <p>地图用的是加权 Voronoi：每块地的面积正比于打中它的药数，两层（大区、地块），
+    引擎 <code>assets/atlas.js</code> 与
+    <a href="https://github.com/wanglu2016/kunyu-jinian">坤舆纪年</a>等同系列项目共用。</p>
+  </section>
+
+  <section>
+    <h2><span class="no">其 五</span>要紧的话</h2>
+    <div class="jing" style="font-size:14px"><b>这不是用药指导，也不是医学建议。</b>
+    这里所有的数字都是群体的典型值，所有的模型都是教学用的简化。
+    【用法用量】那一页能算出血药浓度曲线，但它不知道你的肝肾功能、体重、年龄、基因型和正在吃的别的药。
+    任何实际的用药决定，请按药品说明书和医生的判断来。</div>
+    <p>另外：<a href="dutu.html">【注意事项】读图</a>的最后一节专门写了这些图<b>读不出</b>什么，
+    建议在相信任何一张图之前先读那一节。</p>
+  </section>
+
+  <section>
+    <h2><span class="no">其 六</span>下载与改正</h2>
+    <p>离线版（解压后双击 <code>index.html</code> 就能用，不需要联网）：
+    <a href="download/yaolixue-jiangyu-site.zip">yaolixue-jiangyu-site.zip</a></p>
+    <p>发现错了——年份、人名、中文译名、谱系、机理——欢迎直接改 <code>data/</code> 里的那一行然后提 PR，
+    或者开一个 <a href="https://github.com/wanglu2016/yaolixue-jiangyu/issues">issue</a>。
+    手写的部分一定有错，改一条是一条。</p>
+    <p class="src">同系列：<a href="https://wanglu2016.github.io/yixue-jiangyu/">医学疆域图</a>　
+    <a href="https://wanglu2016.github.io/shengwuxue-jiangyu/">生物学疆域图</a>　
+    <a href="https://wanglu2016.github.io/shenjingkexue-jiangyu/">神经科学疆域图</a>　
+    <a href="https://wanglu2016.github.io/kunyu-jinian/">坤舆纪年</a></p>
+  </section>
+</div>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

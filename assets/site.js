@@ -8,8 +8,16 @@ const S = (() => {
     zi: "#63456f", qing: "#276260", jiang: "#78304a", hui: "#6b675b", dan: "#b7ad97",
   };
   const PAPER = "#f2eee3";
+  /* 画布的 font 不认 CSS 变量，这里写死字体名 */
+  const SONG = '"YSong","Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif';
+  const HEI = '"YHei","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
 
-  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  /* 认 #rrggbb，也认 rgb(r,g,b)，这样兑过一次的颜色还能再兑 */
+  const hex = h => {
+    if (h[0] === "#") return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const m = h.match(/-?\d+/g);
+    return m ? [+m[0], +m[1], +m[2]] : [0, 0, 0];
+  };
   /* 在纸上按比例兑淡：模拟网点百分比，而不是加透明度（透明度配 multiply 会发灰） */
   const tint = (c, t) => {
     const a = hex(c), b = hex(PAPER);
@@ -135,16 +143,19 @@ const S = (() => {
   /* ── 数字 ── */
   const nf = new Intl.NumberFormat("zh-CN");
   const n0 = v => nf.format(Math.round(v));
+  const SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
+                "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+  const trim = s => s.indexOf(".") < 0 ? s : s.replace(/0+$/, "").replace(/\.$/, "");
   const sig = (v, d = 3) => {
     if (v === 0) return "0";
     if (!isFinite(v)) return "—";
     const a = Math.abs(v);
-    if (a >= 1e4 || a < 1e-3) {
+    if (a >= 1e5 || a < 1e-3) {
       const e = Math.floor(Math.log10(a)), m = v / 10 ** e;
-      return `${m.toFixed(Math.max(0, d - 1))}×10^${e}`;
+      return trim(m.toFixed(Math.max(0, d - 1))) + "×10" + String(e).split("").map(c => SUP[c]).join("");
     }
     const k = Math.max(0, d - 1 - Math.floor(Math.log10(a)));
-    return v.toFixed(Math.min(6, k)).replace(/\.?0+$/, "");
+    return trim(v.toFixed(Math.min(6, k)));
   };
   /* 中文的万、亿 */
   const wan = v => v >= 1e8 ? sig(v / 1e8, 3) + " 亿" : v >= 1e4 ? sig(v / 1e4, 3) + " 万" : n0(v);
@@ -160,5 +171,5 @@ const S = (() => {
   /* ── 等待字体，免得先画了再跳 ── */
   const ready = (document.fonts && document.fonts.ready) || Promise.resolve();
 
-  return { INK, PAPER, tint, mix, fit, pz, tip, url, n0, sig, wan, esc, inked, ready };
+  return { INK, PAPER, SONG, HEI, trim, tint, mix, fit, pz, tip, url, n0, sig, wan, esc, inked, ready };
 })();

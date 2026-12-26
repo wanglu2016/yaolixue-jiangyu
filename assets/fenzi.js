@@ -154,7 +154,7 @@ const FZ = (() => {
     /* 字 */
     if (lab) {
       g.textAlign = "center"; g.textBaseline = "middle";
-      g.font = `400 ${fs.toFixed(1)}px var(--hei, sans-serif)`;
+      g.font = `400 ${fs.toFixed(1)}px ${(window.S && S.HEI) || "sans-serif"}`;
       for (let i = 0; i < m.na; i++) {
         if (!show[i]) continue;
         const s = EL[m.el[i]] || "?";

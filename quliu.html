@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>【药代动力学】去留 · 药理学疆域图</title>
+<meta name="description" content="1313 个药在人身上测出来的清除率和分布容积，摆在一张图上。点一个，算出它的血药浓度曲线。">
+<meta property="og:title" content="【药代动力学】去留">
+<meta property="og:description" content="1313 个药在人身上测出来的清除率和分布容积。点一个，算出它的血药浓度曲线。">
+<meta property="og:image" content="assets/preview-quliu.jpg">
+<meta name="theme-color" content="#f2eee3">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-p="去留">
+<div id="sheet">
+<div class="app">
+
+  <div id="bar">
+    <span class="f"><span>着色</span>
+      <select id="se-se" aria-label="着色依据">
+        <option value="ion">酸碱</option>
+        <option value="logd">脂溶性 logD</option>
+        <option value="mw">分子量</option>
+        <option value="fu">游离分数</option>
+        <option value="y">首次披露年</option>
+        <option value="t">半衰期</option>
+      </select></span>
+    <span class="f"><span>给药</span>
+      <span class="seg" id="sg-mo" role="group" aria-label="给药方式">
+        <button data-v="1" aria-pressed="true">单次静注</button>
+        <button data-v="2" aria-pressed="false">多次</button>
+        <button data-v="3" aria-pressed="false">恒速输注</button>
+      </span></span>
+    <label class="f" id="f-dose"><span>剂量</span>
+      <input id="in-dose" type="range" min="-1" max="2.3" step=".05" value="0.3" aria-label="剂量" style="width:92px">
+      <b id="lb-dose" class="num" style="font-weight:400;min-width:62px">2 mg/kg</b></label>
+    <label class="f" id="f-tau" hidden><span>间隔</span>
+      <input id="in-tau" type="range" min="0.5" max="48" step=".5" value="12" aria-label="给药间隔" style="width:86px">
+      <b id="lb-tau" class="num" style="font-weight:400;min-width:48px">12 h</b></label>
+    <label class="chk"><input type="checkbox" id="ck-fu"> 只画游离的</label>
+    <label class="chk"><input type="checkbox" id="ck-jie"> 放大后显示结构式</label>
+  </div>
+
+  <div id="stage">
+    <canvas id="map" aria-label="清除率与分布容积的散点图"></canvas>
+    <div id="head">
+      <h1>【药代动力学】</h1>
+      <div class="big">去留</div>
+      <p id="sub"></p>
+    </div>
+    <div id="legend"></div>
+    <div class="zoom">
+      <button id="z-in" aria-label="放大">＋</button>
+      <button id="z-out" aria-label="缩小">－</button>
+      <button id="z-re">全图</button>
+    </div>
+  </div>
+
+  <div id="strip">
+    <div class="side">
+      <button id="play" aria-pressed="false" aria-label="把曲线从头放一遍">
+        <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+      </button>
+      <span class="lnk" id="lk-log" role="button" tabindex="0" aria-pressed="false">对数纵轴</span>
+    </div>
+    <canvas id="axis" aria-label="血药浓度随时间的变化"></canvas>
+  </div>
+
+  <aside id="panel">
+    <div id="find">
+      <input id="q" type="search" placeholder="找一个药：阿司匹林、地高辛、diazepam" autocomplete="off" aria-label="搜索药物">
+      <ul id="ac" hidden></ul>
+    </div>
+    <div id="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="0">此药</button>
+      <button role="tab" aria-selected="false" data-t="1">榜</button>
+      <button role="tab" aria-selected="false" data-t="2">怎么看</button>
+    </div>
+    <div id="pages"></div>
+  </aside>
+
+</div>
+</div>
+<script src="assets/d-quliu.js"></script>
+<script src="assets/d-quliu-fz.js"></script>
+<script src="assets/fenzi.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/quliu.js"></script>
+</body>
+</html>

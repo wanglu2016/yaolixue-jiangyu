@@ -1,0 +1,494 @@
+# 靶点中文名。一行一个：ChEMBL 的英文名（小写）或基因符号（小写）<Tab>中文名
+# 先按英文名找，找不到再按基因符号找，都找不到就显示英文。
+# 这一份是手写的，覆盖了图上八九成的地方，长尾仍是英文。
+
+## 受体：单胺
+histamine h1 receptor	组胺 H1 受体
+histamine h2 receptor	组胺 H2 受体
+histamine h3 receptor	组胺 H3 受体
+histamine h4 receptor	组胺 H4 受体
+d(2) dopamine receptor	多巴胺 D2 受体
+d2-like dopamine receptor	多巴胺 D2 类受体
+d(1a) dopamine receptor	多巴胺 D1 受体
+d(3) dopamine receptor	多巴胺 D3 受体
+d(4) dopamine receptor	多巴胺 D4 受体
+dopamine receptor	多巴胺受体
+dopamine d1 and d2 receptor	多巴胺 D1 与 D2 受体
+5-hydroxytryptamine receptor 1a	5-羟色胺 1A 受体
+5-hydroxytryptamine receptor 1b	5-羟色胺 1B 受体
+5-hydroxytryptamine receptor 1d	5-羟色胺 1D 受体
+5-hydroxytryptamine receptor 1f	5-羟色胺 1F 受体
+5-hydroxytryptamine receptor 2a	5-羟色胺 2A 受体
+5-hydroxytryptamine receptor 2b	5-羟色胺 2B 受体
+5-hydroxytryptamine receptor 2c	5-羟色胺 2C 受体
+5-hydroxytryptamine receptor 3a	5-羟色胺 3 受体
+5-hydroxytryptamine receptor 4	5-羟色胺 4 受体
+5-hydroxytryptamine receptor 6	5-羟色胺 6 受体
+5-hydroxytryptamine receptor 7	5-羟色胺 7 受体
+serotonin (5-ht) receptor	5-羟色胺受体
+serotonin 2 (5-ht2) receptor	5-羟色胺 2 类受体
+serotonin 3 (5-ht3) receptor	5-羟色胺 3 类受体
+beta-1 adrenergic receptor	β1 肾上腺素受体
+beta-2 adrenergic receptor	β2 肾上腺素受体
+beta-3 adrenergic receptor	β3 肾上腺素受体
+adrenergic receptor alpha-1	α1 肾上腺素受体
+adrenergic receptor alpha-2	α2 肾上腺素受体
+adrenergic receptor alpha	α 肾上腺素受体
+adrenergic receptor	肾上腺素受体
+alpha-1a adrenergic receptor	α1A 肾上腺素受体
+alpha-1b adrenergic receptor	α1B 肾上腺素受体
+alpha-1d adrenergic receptor	α1D 肾上腺素受体
+alpha-2a adrenergic receptor	α2A 肾上腺素受体
+adrenergic receptor beta	β 肾上腺素受体
+muscarinic acetylcholine receptor m1	M1 胆碱受体
+muscarinic acetylcholine receptor m2	M2 胆碱受体
+muscarinic acetylcholine receptor m3	M3 胆碱受体
+muscarinic acetylcholine receptor m4	M4 胆碱受体
+muscarinic acetylcholine receptor m5	M5 胆碱受体
+muscarinic acetylcholine receptor	毒蕈碱型胆碱受体
+trace amine-associated receptor 1	微量胺相关受体 1
+
+## 受体：肽、脂、其他 GPCR
+mu-type opioid receptor	μ 阿片受体
+kappa-type opioid receptor	κ 阿片受体
+delta-type opioid receptor	δ 阿片受体
+opioid receptors; mu/kappa/delta	阿片受体
+nociceptin receptor	痛敏肽受体
+gonadotropin-releasing hormone receptor	促性腺激素释放激素受体
+type-1 angiotensin ii receptor	血管紧张素 II 1 型受体
+type-2 angiotensin ii receptor	血管紧张素 II 2 型受体
+vasopressin v1a receptor	加压素 V1a 受体
+vasopressin v2 receptor	加压素 V2 受体
+vasopressin receptor	加压素受体
+oxytocin receptor	缩宫素受体
+substance-p receptor	P 物质受体
+endothelin receptor	内皮素受体
+endothelin-1 receptor	内皮素 A 受体
+glucagon-like peptide 1 receptor	胰高血糖素样肽-1 受体
+glucagon receptor	胰高血糖素受体
+glucose-dependent insulinotropic receptor	葡萄糖依赖性促胰岛素受体
+somatostatin receptor	生长抑素受体
+somatostatin receptor type 1	生长抑素 1 型受体
+somatostatin receptor type 2	生长抑素 2 型受体
+somatostatin receptor type 3	生长抑素 3 型受体
+somatostatin receptor type 5	生长抑素 5 型受体
+parathyroid hormone/parathyroid hormone-related peptide receptor	甲状旁腺激素受体
+calcitonin receptor	降钙素受体
+calcitonin gene-related peptide	降钙素基因相关肽
+secretin receptor	促胰液素受体
+growth hormone secretagogue receptor type 1	生长激素促分泌素受体
+growth hormone-releasing hormone receptor	生长激素释放激素受体
+corticotropin releasing factor receptor 1	促肾上腺皮质激素释放因子受体 1
+adrenocorticotropic hormone receptor	促肾上腺皮质激素受体
+melanocortin receptor 4	黑皮质素 4 受体
+melanocyte-stimulating hormone receptor	黑素细胞刺激素受体
+melatonin receptor	褪黑素受体
+follicle-stimulating hormone receptor	促卵泡激素受体
+lutropin-choriogonadotropic hormone receptor	促黄体激素／绒促性素受体
+thyrotropin receptor	促甲状腺素受体
+extracellular calcium-sensing receptor	钙敏感受体
+prostacyclin receptor	前列环素受体
+prostaglandin e2 receptor ep2 subtype	前列腺素 E2 受体 EP2
+prostaglandin e2 receptor ep4 subtype	前列腺素 E2 受体 EP4
+prostaglandin f2-alpha receptor	前列腺素 F2α 受体
+thromboxane a2 receptor	血栓素 A2 受体
+cysteinyl leukotriene receptor 1	半胱氨酰白三烯受体 1
+leukotriene b4 receptor 1	白三烯 B4 受体 1
+sphingosine 1-phosphate receptor	鞘氨醇-1-磷酸受体
+sphingosine 1-phosphate receptor 1	鞘氨醇-1-磷酸受体 1
+sphingosine 1-phosphate receptor 5	鞘氨醇-1-磷酸受体 5
+cannabinoid receptor 1	大麻素 1 型受体
+cannabinoid receptor 2	大麻素 2 型受体
+adenosine receptor	腺苷受体
+adenosine receptor a1	腺苷 A1 受体
+adenosine receptor a2a	腺苷 A2a 受体
+adenosine a2 receptor	腺苷 A2 受体
+p2y purinoceptor 12	P2Y12 嘌呤受体
+p2y purinoceptor 1	P2Y1 嘌呤受体
+c-x-c chemokine receptor type 4	CXCR4 趋化因子受体
+c-c chemokine receptor type 5	CCR5 趋化因子受体
+c-c chemokine receptor type 4	CCR4 趋化因子受体
+orexin receptor	食欲素受体
+orexin receptor type 2	食欲素 2 型受体
+orexin/hypocretin receptor type 1	食欲素 1 型受体
+cholecystokinin receptor type a	缩胆囊素 A 受体
+free fatty acid receptor 1	游离脂肪酸受体 1
+bile acid receptor	胆汁酸受体 FXR
+protein smoothened	Smoothened 蛋白
+frizzled	卷曲蛋白
+sigma non-opioid intracellular receptor 1	σ1 受体
+sigma opioid receptor	σ 受体
+nischarin	咪唑啉受体 Nischarin
+amylin receptor amy1, calcr/ramp1	胰淀素受体 AMY1
+amylin receptor amy2; calcr/ramp2	胰淀素受体 AMY2
+amylin receptor amy3; calcr/ramp3	胰淀素受体 AMY3
+
+## 离子通道
+gaba-a receptor; anion channel	GABA-A 受体
+gaba a receptor alpha-1/beta-1/gamma-2	GABA-A 受体 α1β1γ2
+gaba-b receptor	GABA-B 受体
+nematode gaba-a receptor	线虫 GABA-A 受体
+glycine receptor	甘氨酸受体
+glutamate [nmda] receptor	NMDA 受体
+glutamate receptor ionotropic, nmda 2a	NMDA 受体 2A
+glutamate receptor ionotropic ampa	AMPA 受体
+muscle-type nicotinic acetylcholine receptor	肌肉型烟碱受体
+neuronal acetylcholine receptor; alpha4/beta2	神经元烟碱受体 α4β2
+neuronal acetylcholine receptor; alpha3/beta4	神经元烟碱受体 α3β4
+neuronal acetylcholine receptor; alpha7	神经元烟碱受体 α7
+sodium channel alpha subunit	电压门控钠通道
+sodium channel protein type 5 subunit alpha	心肌钠通道 Nav1.5
+sodium channel protein type 4 subunit alpha	骨骼肌钠通道 Nav1.4
+sodium channel protein type 9 subunit alpha	钠通道 Nav1.7
+amiloride-sensitive sodium channel, enac	上皮钠通道 ENaC
+voltage-gated l-type calcium channel	L 型钙通道
+voltage-gated t-type calcium channel	T 型钙通道
+voltage-gated calcium channel	电压门控钙通道
+voltage-dependent n-type calcium channel subunit alpha-1b	N 型钙通道
+voltage-gated potassium channel	电压门控钾通道
+voltage-gated inwardly rectifying potassium channel kcnh2	hERG 钾通道
+a-type voltage-gated potassium channel kcnd3	A 型钾通道 Kv4.3
+atp-sensitive inward rectifier potassium channel 11	ATP 敏感钾通道 Kir6.2
+atp-sensitive inward rectifier potassium channel 8	ATP 敏感钾通道 Kir6.1
+sulfonylurea receptor 1, kir6.2	磺脲受体 1 与 Kir6.2
+sulfonylurea receptor 2, kir6.2	磺脲受体 2 与 Kir6.2
+potassium channel subfamily k member 2	双孔钾通道 TREK-1
+potassium channel subfamily k member 3	双孔钾通道 TASK-1
+potassium channel subfamily k member 9	双孔钾通道 TASK-3
+potassium channel subfamily k member 10	双孔钾通道 TREK-2
+potassium channel subfamily k member 18	双孔钾通道 TRESK
+potassium/sodium hyperpolarization-activated cyclic nucleotide-gated channel 4	起搏通道 HCN4
+cystic fibrosis transmembrane conductance regulator	囊性纤维化跨膜传导调节体
+transient receptor potential cation channel subfamily v member 1	辣椒素受体 TRPV1
+transient receptor potential cation channel subfamily v member 4	TRPV4 通道
+transient receptor potential cation channel subfamily a member 1	TRPA1 通道
+anoctamin-1	钙激活氯通道 TMEM16A
+p2x purinoceptor 3	P2X3 嘌呤受体
+ryanodine receptor 1	兰尼碱受体 1
+synaptic vesicle glycoprotein 2a	突触囊泡蛋白 2A
+
+## 转运体与泵
+sodium-dependent noradrenaline transporter	去甲肾上腺素转运体
+sodium-dependent serotonin transporter	5-羟色胺转运体
+sodium-dependent dopamine transporter	多巴胺转运体
+monoamine transporter	单胺转运体
+synaptic vesicular amine transporter	囊泡单胺转运体 2
+solute carrier family 12 member 3	噻嗪敏感钠氯同向转运体
+solute carrier family 12 member 1	髓袢钠钾氯同向转运体
+sodium/glucose cotransporter 2	钠-葡萄糖共转运体 2
+sodium/glucose cotransporter 1	钠-葡萄糖共转运体 1
+potassium-transporting atpase	胃质子泵
+sodium/potassium-transporting atpase	钠钾泵
+ileal sodium/bile acid cotransporter	回肠胆汁酸转运体
+solute carrier family 22 member 12	尿酸转运体 URAT1
+gaba transporter 1	GABA 转运体 1
+multidrug resistance protein 1	P-糖蛋白
+norepinephrine transporter	去甲肾上腺素转运体
+
+## 核受体与转录
+glucocorticoid receptor	糖皮质激素受体
+mineralocorticoid receptor	盐皮质激素受体
+androgen receptor	雄激素受体
+progesterone receptor	孕激素受体
+estrogen receptor	雌激素受体
+estrogen receptor beta	雌激素受体 β
+thyroid hormone receptor	甲状腺激素受体
+vitamin d3 receptor	维生素 D 受体
+retinoic acid receptor	视黄酸受体
+retinoic acid receptor gamma	视黄酸受体 γ
+retinoid receptor	类视黄醇受体
+retinoid x receptor	维甲酸 X 受体
+peroxisome proliferator-activated receptor alpha	过氧化物酶体增殖物激活受体 α
+peroxisome proliferator-activated receptor gamma	过氧化物酶体增殖物激活受体 γ
+peroxisome proliferator-activated receptor delta	过氧化物酶体增殖物激活受体 δ
+kelch-like ech-associated protein 1	KEAP1
+crl4(crbn) e3 ubiquitin ligase	CRBN 泛素连接酶
+cereblon	CRBN
+
+## 激酶
+epidermal growth factor receptor	表皮生长因子受体
+receptor tyrosine-protein kinase erbb-2	HER2
+receptor tyrosine-protein kinase erbb-4	HER4
+insulin receptor	胰岛素受体
+insulin-like growth factor 1 receptor	胰岛素样生长因子 1 受体
+vascular endothelial growth factor receptor	血管内皮生长因子受体
+vascular endothelial growth factor receptor 2	血管内皮生长因子受体 2
+platelet-derived growth factor receptor	血小板衍生生长因子受体
+platelet-derived growth factor receptor alpha	血小板衍生生长因子受体 α
+platelet-derived growth factor receptor beta	血小板衍生生长因子受体 β
+fibroblast growth factor receptor	成纤维细胞生长因子受体
+fibroblast growth factor receptor 1	成纤维细胞生长因子受体 1
+fibroblast growth factor receptor 2	成纤维细胞生长因子受体 2
+fibroblast growth factor receptor 3	成纤维细胞生长因子受体 3
+mast/stem cell growth factor receptor kit	KIT
+receptor-type tyrosine-protein kinase flt3	FLT3
+proto-oncogene tyrosine-protein kinase receptor ret	RET
+alk tyrosine kinase receptor	ALK
+eml4-alk	EML4-ALK 融合
+npm/alk (nucleophosmin/alk tyrosine kinase receptor)	NPM-ALK 融合
+hepatocyte growth factor receptor	MET
+proto-oncogene tyrosine-protein kinase ros	ROS1
+proto-oncogene tyrosine-protein kinase src	SRC
+macrophage colony-stimulating factor 1 receptor	CSF1R
+neurotrophic tyrosine kinase receptor	NTRK
+high affinity nerve growth factor receptor	TRKA
+bcr/abl fusion protein	BCR-ABL 融合
+tyrosine-protein kinase abl	ABL
+tyrosine-protein kinase jak1	JAK1
+tyrosine-protein kinase jak2	JAK2
+tyrosine-protein kinase jak3	JAK3
+janus kinase (jak)	JAK 激酶
+non-receptor tyrosine-protein kinase tyk2	TYK2
+tyrosine-protein kinase btk	BTK
+tyrosine-protein kinase syk	SYK
+tec family kinase	TEC 家族激酶
+tyrosine-protein kinase receptor ufo	AXL
+angiopoietin-1 receptor	TIE2
+ephrin type-a receptor 2	EphA2
+serine/threonine-protein kinase b-raf	BRAF
+raf proto-oncogene serine/threonine-protein kinase	RAF1
+dual specificity mitogen-activated protein kinase kinase 1	MEK1
+dual specificity mitogen-activated protein kinase kinase 2	MEK2
+cyclin-dependent kinase 4	细胞周期激酶 4
+cyclin-dependent kinase 6	细胞周期激酶 6
+cyclin-dependent kinase 9	细胞周期激酶 9
+glycogen synthase kinase-3	糖原合酶激酶 3
+rho-associated protein kinase	Rho 激酶
+serine/threonine-protein kinase mtor	mTOR
+phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit delta	PI3K δ
+phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha	PI3K α
+activin receptor type-1	激活素受体 1 型
+activin receptor type-2a	激活素受体 2A
+activin receptor type-2b	激活素受体 2B
+bone morphogenetic protein receptor type-1a	骨形态发生蛋白受体 1A
+bone morphogenetic protein receptor type-1b	骨形态发生蛋白受体 1B
+bone morphogenetic protein receptor type-2	骨形态发生蛋白受体 2
+
+## 酶
+cyclooxygenase	环氧合酶
+prostaglandin g/h synthase 1	环氧合酶 1
+prostaglandin g/h synthase 2	环氧合酶 2
+acetylcholinesterase	乙酰胆碱酯酶
+cholinesterases; ache & bche	胆碱酯酶
+angiotensin-converting enzyme	血管紧张素转换酶
+dipeptidyl peptidase 4	二肽基肽酶 4
+neprilysin	脑啡肽酶
+plasma kallikrein	血浆激肽释放酶
+3-hydroxy-3-methylglutaryl-coenzyme a reductase	HMG-CoA 还原酶
+monoamine oxidase	单胺氧化酶
+amine oxidase [flavin-containing] a	单胺氧化酶 A
+amine oxidase [flavin-containing] b	单胺氧化酶 B
+catechol o-methyltransferase	儿茶酚氧位甲基转移酶
+aromatic-l-amino-acid decarboxylase	芳香族氨基酸脱羧酶
+tryptophan 5-hydroxylase	色氨酸 5-羟化酶
+carbonic anhydrase	碳酸酐酶
+carbonic anhydrase 1	碳酸酐酶 1
+carbonic anhydrase 2	碳酸酐酶 2
+carbonic anhydrase 4	碳酸酐酶 4
+carbonic anhydrase 12	碳酸酐酶 12
+xanthine dehydrogenase/oxidase	黄嘌呤氧化酶
+dihydrofolate reductase	二氢叶酸还原酶
+thymidylate synthase	胸苷酸合酶
+ribonucleoside-diphosphate reductase rr1	核糖核苷酸还原酶
+dna topoisomerase 1	拓扑异构酶 I
+dna topoisomerase 2-alpha	拓扑异构酶 IIα
+dna topoisomerase ii	拓扑异构酶 II
+dna polymerase (alpha/delta/epsilon)	DNA 聚合酶
+inosine-5'-monophosphate dehydrogenase (impdh)	次黄嘌呤核苷酸脱氢酶
+dihydroorotate dehydrogenase (quinone), mitochondrial	二氢乳清酸脱氢酶
+amidophosphoribosyltransferase	磷酸核糖焦磷酸酰胺转移酶
+trifunctional purine biosynthetic protein adenosine-3	嘌呤合成三功能酶
+histone deacetylase	组蛋白去乙酰化酶
+dna (cytosine-5)-methyltransferase 1	DNA 甲基转移酶 1
+dna (cytosine-5)-methyltransferase 3a	DNA 甲基转移酶 3A
+26s proteasome	26S 蛋白酶体
+poly [adp-ribose] polymerase 1	PARP1
+poly [adp-ribose] polymerase 2	PARP2
+parp 1, 2 and 3	PARP 1/2/3
+aromatase	芳香化酶
+steroid 17-alpha-hydroxylase/17,20 lyase	17α-羟化酶／17,20 裂解酶
+steroid 5-alpha-reductase	5α-还原酶
+3-oxo-5-alpha-steroid 4-dehydrogenase 2	5α-还原酶 2 型
+cytochrome p450 11b1, mitochondrial	细胞色素 P450 11B1
+cholesterol side-chain cleavage enzyme, mitochondrial	胆固醇侧链裂解酶
+cytochrome p450 3a	细胞色素 P450 3A
+11-beta-hydroxysteroid dehydrogenase	11β-羟类固醇脱氢酶
+thyroid peroxidase	甲状腺过氧化物酶
+polyunsaturated fatty acid 5-lipoxygenase	5-脂氧合酶
+thromboxane-a synthase	血栓素 A 合酶
+soluble guanylate cyclase	可溶性鸟苷酸环化酶
+guanylyl cyclase c	鸟苷酸环化酶 C
+phosphodiesterase 3	磷酸二酯酶 3
+phosphodiesterase 4	磷酸二酯酶 4
+phosphodiesterase 5	磷酸二酯酶 5
+cgmp-specific 3',5'-cyclic phosphodiesterase	磷酸二酯酶 5
+cgmp-inhibited 3',5'-cyclic phosphodiesterase 3a	磷酸二酯酶 3A
+3',5'-cyclic phosphodiesterase	磷酸二酯酶
+vitamin k epoxide reductase complex subunit 1	维生素 K 环氧化物还原酶
+alcohol dehydrogenase	乙醇脱氢酶
+aldehyde dehydrogenase, mitochondrial	乙醛脱氢酶
+aldo-keto reductase family 1 member b1	醛糖还原酶
+inositol monophosphatase 1	肌醇单磷酸酶
+4-aminobutyrate aminotransferase, mitochondrial	GABA 转氨酶
+succinate-semialdehyde dehydrogenase, mitochondrial	琥珀酸半醛脱氢酶
+4-hydroxyphenylpyruvate dioxygenase	4-羟苯丙酮酸双加氧酶
+isocitrate dehydrogenase [nadp] cytoplasmic	异柠檬酸脱氢酶 1
+hypoxia-inducible factor prolyl hydroxylase	缺氧诱导因子脯氨酰羟化酶
+proprotein convertase subtilisin/kexin type 9	PCSK9
+ceramide glucosyltransferase	葡萄糖神经酰胺合酶
+maltase-glucoamylase	麦芽糖酶-葡糖淀粉酶
+alpha glucosidase	α 葡萄糖苷酶
+alpha-galactosidase a	α 半乳糖苷酶 A
+atp-citrate synthase	ATP 柠檬酸裂解酶
+tyrosinase	酪氨酸酶
+thioredoxin reductase 1, cytoplasmic	硫氧还蛋白还原酶
+glutathione reductase, mitochondrial	谷胱甘肽还原酶
+peptidyl-prolyl cis-trans isomerase fkbp1a	FKBP12
+gamma-secretase	γ 分泌酶
+squalene monooxygenase	角鲨烯环氧酶
+dipeptidase 1	二肽酶 1
+adenosine deaminase	腺苷脱氨酶
+pyruvate kinase pklr	丙酮酸激酶 PKLR
+collagenase 3	基质金属蛋白酶 13
+interstitial collagenase	基质金属蛋白酶 1
+neutrophil collagenase	基质金属蛋白酶 8
+matrilysin	基质金属蛋白酶 7
+
+## 凝血与血浆蛋白
+prothrombin	凝血酶原
+coagulation factor vii	凝血因子 VII
+coagulation factor viii	凝血因子 VIII
+coagulation factor ix	凝血因子 IX
+coagulation factor x	凝血因子 X
+coagulation factor xi	凝血因子 XI
+coagulation factor xii	凝血因子 XII
+antithrombin-iii	抗凝血酶 III
+plasminogen	纤溶酶原
+tissue-type plasminogen activator	组织型纤溶酶原激活物
+tissue factor pathway inhibitor	组织因子途径抑制物
+von willebrand factor	血管性血友病因子
+integrin alpha-iib/beta-3	血小板糖蛋白 IIb/IIIa
+a disintegrin and metalloproteinase with thrombospondin motifs 13	ADAMTS13
+complement c1s subcomponent	补体 C1s
+complement factor b	补体 B 因子
+complement c5	补体 C5
+transthyretin	甲状腺素转运蛋白
+alpha-2-macroglobulin	α2 巨球蛋白
+hemoglobin subunit beta	血红蛋白 β 链
+angiopoietin-2	血管生成素 2
+angiopoietin-related protein 3	血管生成素样蛋白 3
+
+## 细胞因子、表面抗原、免疫
+tumor necrosis factor	肿瘤坏死因子
+interleukin-1 beta	白细胞介素 1β
+interleukin-2 receptor	白细胞介素 2 受体
+interleukin-5	白细胞介素 5
+interleukin-6 receptor subunit alpha	白细胞介素 6 受体
+interleukin-13	白细胞介素 13
+interleukin-17a	白细胞介素 17A
+interleukin-23	白细胞介素 23
+interferon alpha/beta receptor	干扰素 α/β 受体
+erythropoietin receptor	促红素受体
+thrombopoietin receptor	血小板生成素受体
+b-lymphocyte antigen cd20	B 细胞抗原 CD20
+b-lymphocyte antigen cd19	B 细胞抗原 CD19
+b-cell receptor cd22	B 细胞受体 CD22
+t cell surface glycoprotein cd3	T 细胞表面糖蛋白 CD3
+t-lymphocyte activation antigen cd80	T 细胞活化抗原 CD80
+t-lymphocyte activation antigen cd86	T 细胞活化抗原 CD86
+programmed cell death protein 1	程序性死亡受体 1
+programmed cell death 1 ligand 1	程序性死亡配体 1
+cytotoxic t-lymphocyte protein 4	细胞毒性 T 淋巴细胞抗原 4
+tumor necrosis factor receptor superfamily member 17	BCMA
+integrin alpha-4/beta-7	整合素 α4β7
+integrin alpha-l/beta-2 (lfa-1)	整合素 LFA-1
+igg receptor fcrn large subunit p51	新生儿 Fc 受体
+adp-ribosyl cyclase/cyclic adp-ribose hydrolase 1	CD38
+toll-like receptor 7	Toll 样受体 7
+disialoganglioside gd2	双唾液酸神经节苷脂 GD2
+amyloid-beta precursor protein	β 淀粉样前体蛋白
+tubulin	微管蛋白
+calmodulin-1	钙调蛋白
+collagen	胶原
+elongation factor 2	延伸因子 2
+80s ribosome	80S 核糖体
+gtpase kras	KRAS
+
+## 外敌
+bacterial penicillin-binding protein	细菌青霉素结合蛋白
+penicillin-binding protein	青霉素结合蛋白
+peptidoglycan d,d-transpeptidase mrda	肽聚糖转肽酶 MrdA
+peptidoglycan	肽聚糖
+bacterial 70s ribosome	细菌 70S 核糖体
+70s ribosome	细菌 70S 核糖体
+bacterial dna gyrase	细菌 DNA 旋转酶
+dna gyrase	DNA 旋转酶
+topoisomerase iv	拓扑异构酶 IV
+bacterial dna-directed rna polymerase	细菌 RNA 聚合酶
+dihydropteroate synthase	二氢蝶酸合酶
+dihydropteroate synthetase	二氢蝶酸合酶
+enoyl-[acyl-carrier-protein] reductase [nadh]	烯酰还原酶 InhA
+enoyl-[acyl-carrier-protein] reductase [nadh] fabi	烯酰还原酶 FabI
+alanine racemase	丙氨酸消旋酶
+elongation factor g	延伸因子 G
+isoleucine--trna ligase	异亮氨酰 tRNA 合成酶
+atp synthase	ATP 合酶
+cell outer membrane	细菌外膜
+cell membrane	细胞膜
+c55-isoprenyl pyrophosphate	细菌载脂体
+protective antigen	炭疽保护性抗原
+human immunodeficiency virus type 1 reverse transcriptase	HIV-1 逆转录酶
+human immunodeficiency virus type 1 protease	HIV-1 蛋白酶
+human immunodeficiency virus type 1 integrase	HIV-1 整合酶
+envelope glycoprotein gp160	HIV 包膜糖蛋白 gp160
+envelope glycoprotein	包膜糖蛋白
+dna polymerase catalytic subunit	疱疹病毒 DNA 聚合酶
+hepatitis c virus serine protease, ns3/ns4a	丙肝病毒 NS3/4A 蛋白酶
+rna-directed rna polymerase	RNA 聚合酶
+neuraminidase	神经氨酸酶
+hemagglutinin	血凝素
+spike glycoprotein	刺突糖蛋白
+fusion glycoprotein f0	融合糖蛋白 F
+surface antigen (hbsag)	乙肝表面抗原
+structural capsid protein	衣壳蛋白
+envelope phospholipase opg057	痘病毒包膜磷脂酶
+lanosterol 14-alpha demethylase	羊毛甾醇 14α 去甲基化酶
+1,3-beta-glucan synthase	1,3-β-葡聚糖合酶
+ergosterol	麦角固醇
+ferriprotoporphyrin ix	血红素
+bifunctional dihydrofolate reductase-thymidylate synthase	双功能二氢叶酸还原酶-胸苷酸合酶
+
+## 不是蛋白的「靶点」
+dna	DNA
+starch	淀粉
+iron	铁
+copper	铜
+zinc	锌
+calcium	钙
+potassium	钾
+aluminium	铝
+uric acid	尿酸
+bile acids	胆汁酸
+fatty acids	脂肪酸
+triglyceride	甘油三酯
+glycogen	糖原
+asparagine	天冬酰胺
+glutamine	谷氨酰胺
+cystine	胱氨酸
+adenosine	腺苷
+atp	三磷酸腺苷
+2'-deoxyadenosine	脱氧腺苷
+heparan sulfate	硫酸乙酰肝素
+dermatan sulfate	硫酸皮肤素
+hyaluronic acid	透明质酸
+glucocerebroside	葡萄糖脑苷脂
+globotriosylceramide	三己糖神经酰胺
+polypeptides	多肽
+antibodies	抗体
+radioactive metals	放射性金属
+transthyretin mrna	甲状腺素转运蛋白 mRNA
+dystrophin pre-mrna	抗肌萎缩蛋白前体 mRNA
+smn2 pre-mrna	SMN2 前体 mRNA
+apo-b 100 mrna	载脂蛋白 B100 mRNA
+5-aminolevulinate synthase mrna	ALAS1 mRNA
+major intermediate early region 2 mrna	巨细胞病毒 IE2 mRNA

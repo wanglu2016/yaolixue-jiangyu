@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>【成份】源流 · 药理学疆域图</title>
+<meta name="description" content="药是从哪里来的：罂粟、柳皮、金鸡纳、染料、霉、毒气、蛇毒。三百多样东西的家谱。">
+<meta property="og:title" content="【成份】源流">
+<meta property="og:description" content="药是从哪里来的：罂粟、柳皮、金鸡纳、染料、霉、毒气、蛇毒。三百多样东西的家谱。">
+<meta property="og:image" content="assets/preview-yuanliu.jpg">
+<meta name="theme-color" content="#f2eee3">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-p="源流">
+<div id="sheet">
+<div class="app">
+  <div id="bar">
+    <span class="f"><span>着色</span>
+      <select id="se-se" aria-label="着色依据">
+        <option value="k">它从哪儿来</option>
+        <option value="b">源流</option>
+        <option value="y">年代</option>
+      </select></span>
+    <label class="chk"><input type="checkbox" id="ck-nm" checked> 写名字</label>
+    <label class="chk"><input type="checkbox" id="ck-su"> 只看选中的那一支</label>
+  </div>
+  <div id="stage">
+    <canvas id="map" aria-label="药物家谱"></canvas>
+    <div id="head">
+      <h1>【成份】</h1>
+      <div class="big">源流</div>
+      <p id="sub"></p>
+    </div>
+    <div id="legend"></div>
+    <div class="zoom">
+      <button id="z-in" aria-label="放大">＋</button>
+      <button id="z-out" aria-label="缩小">－</button>
+      <button id="z-re">全图</button>
+    </div>
+  </div>
+  <aside id="panel">
+    <div id="find">
+      <input id="q" type="search" placeholder="找一样东西：吗啡、磺胺、芥子气" autocomplete="off" aria-label="搜索">
+      <ul id="ac" hidden></ul>
+    </div>
+    <div id="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="0">此条</button>
+      <button role="tab" aria-selected="false" data-t="1">十二支</button>
+      <button role="tab" aria-selected="false" data-t="2">说明</button>
+    </div>
+    <div id="pages"></div>
+  </aside>
+</div>
+</div>
+<script src="assets/d-yuanliu.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/yuanliu.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>药理学疆域图</title>
+<meta name="description" content="四千多个上市药，按它们打中的那块蛋白落户。拖动年代，看人体怎样一块块被药占领。">
+<meta property="og:title" content="药理学疆域图">
+<meta property="og:description" content="四千多个上市药，按它们打中的那块蛋白落户。拖动年代，看人体怎样一块块被药占领。">
+<meta property="og:image" content="assets/preview.jpg">
+<meta name="theme-color" content="#f2eee3">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-p="疆域">
+<div id="sheet">
+<div class="app">
+
+  <div id="bar">
+    <span class="f"><span>着色</span>
+      <select id="se-se" aria-label="着色依据">
+        <option value="nat">大区</option>
+        <option value="atc">用途</option>
+        <option value="y0">最早一个药的年代</option>
+        <option value="ty">药的类型</option>
+        <option value="wd">撤过市的</option>
+      </select></span>
+    <span class="f"><span>地块大小</span>
+      <span class="seg" id="sg-sz" role="group" aria-label="地块大小依据">
+        <button data-v="n" aria-pressed="true">按药数</button>
+        <button data-v="1" aria-pressed="false">一样大</button>
+      </span></span>
+    <label class="chk"><input type="checkbox" id="ck-fz" checked> 画出分子</label>
+    <label class="chk"><input type="checkbox" id="ck-wd"> 标出撤过市的</label>
+    <label class="chk"><input type="checkbox" id="ck-unk"> 含「没记到靶点」</label>
+  </div>
+
+  <div id="stage">
+    <canvas id="map" aria-label="药物靶点疆域图"></canvas>
+    <div id="head">
+      <h1>【药理毒理】</h1>
+      <div class="big"><span id="yr">2026</span></div>
+      <p id="sub"></p>
+    </div>
+    <div id="legend"></div>
+    <div class="zoom">
+      <button id="z-in" aria-label="放大">＋</button>
+      <button id="z-out" aria-label="缩小">－</button>
+      <button id="z-re">全图</button>
+    </div>
+  </div>
+
+  <div id="strip">
+    <div class="side">
+      <button id="play" aria-pressed="false" aria-label="从头放一遍">
+        <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+      </button>
+      <span class="lnk" id="lk-all" role="button" tabindex="0" aria-pressed="true">至今</span>
+    </div>
+    <canvas id="axis" aria-label="逐年获批的药物数"></canvas>
+  </div>
+
+  <aside id="panel">
+    <div id="find">
+      <input id="q" type="search" placeholder="找药或靶点：阿司匹林、环氧合酶、EGFR" autocomplete="off" aria-label="搜索">
+      <ul id="ac" hidden></ul>
+    </div>
+    <div id="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="0">此地</button>
+      <button role="tab" aria-selected="false" data-t="1">大区</button>
+      <button role="tab" aria-selected="false" data-t="2">说明</button>
+    </div>
+    <div id="pages"></div>
+  </aside>
+
+</div>
+</div>
+<script src="assets/d-jiangyu.js"></script>
+<script src="assets/fenzi.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/nav.js"></script>
+<script src="assets/jiangyu.js"></script>
+</body>
+</html>
