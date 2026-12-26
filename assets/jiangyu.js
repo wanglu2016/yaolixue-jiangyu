@@ -257,7 +257,7 @@ function labels() {
     g.fillText(name, X, Y);
     g.shadowBlur = 0;
     if (g.letterSpacing !== undefined) g.letterSpacing = "0px";
-    used.push([X, Y, w, fs * 1.5]);
+    used.push([X, Y, w * .5, fs * 1.05]);
   }
   /* 地块名：够大的才写，避开已占的位置 */
   const order = [...atlas.C].filter(c => c.on && c.poly.length).sort((a, b) => b.a - a.a);
@@ -268,20 +268,20 @@ function labels() {
     const X = q[0] * k + pz.st.x, Y = q[1] * k + pz.st.y;
     if (X < 0 || X > W || Y < 0 || Y > H) continue;
     const rr = p.r * k;
-    if (rr < (W < 700 ? 30 : 20)) continue;
+    if (rr < (W < 700 ? 28 : 15)) continue;
     const name = CL.zh[i] || CL.g[i] || CL.en[i];
-    const fs = Math.max(11, Math.min(19, rr * .32));
+    const fs = Math.max(10, Math.min(19, rr * .34));
     g.font = `${fs.toFixed(1)}px ${S.SONG}`;
     const w = g.measureText(name).width;
-    if (w > rr * 2.4) continue;
+    if (w > rr * 3.1) continue;
     let bad = false;
-    for (const u of used) if (Math.abs(u[0] - X) < (u[2] + w) / 2 + 7 && Math.abs(u[1] - Y) < (u[3] + fs) / 2 + 3) { bad = true; break; }
+    for (const u of used) if (Math.abs(u[0] - X) < (u[2] + w) / 2 + 5 && Math.abs(u[1] - Y) < (u[3] + fs) / 2 + 2) { bad = true; break; }
     if (bad) continue;
     used.push([X, Y, w, fs * 1.4]);
     g.fillStyle = I.mo;
     g.shadowColor = S.PAPER; g.shadowBlur = 6;
     g.fillText(name, X, Y);
-    if (rr > 48) {
+    if (rr > 52) {
       g.font = `${(fs * .6).toFixed(1)}px ${S.HEI}`;
       g.fillStyle = S.tint(I.mo, .52);
       g.fillText(S.n0(val[i]) + " 个药", X, Y + fs * .92);
@@ -655,7 +655,7 @@ function load() {
 }
 
 document.getElementById("sub").innerHTML =
-  `上市药按它们打中的那块分子落户。面积是药的个数。`;
+  `面积是打中它的药有多少个`;
 
 load(); legend(); syncTabs();
 S.ready.then(() => {
