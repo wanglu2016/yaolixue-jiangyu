@@ -289,7 +289,14 @@ function help() {
   有的是思路上的承接（卡托普利从蛇毒肽来），有的只是用了同一个办法。这是一张思想的谱系，不是分子的谱系。</p>`;
 }
 
+function syncSu() {
+  const b = document.getElementById("ck-su");
+  const lab = b.closest("label");
+  b.disabled = sel < 0;
+  if (lab) lab.title = sel < 0 ? "先点一个点，才有「那一支」可看" : "";
+}
 function render() {
+  syncSu();
   pages.innerHTML = tab === 0 ? one() : tab === 1 ? bandsTab() : help();
   pages.querySelectorAll("[data-i]").forEach(b => b.onclick = e => {
     e.preventDefault(); sel = +b.dataset.i; fam = famOf(sel); tab = 0; syncTabs(); render(); draw(); save();

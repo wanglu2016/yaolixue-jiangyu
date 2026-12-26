@@ -166,38 +166,61 @@ def nation_of(t, ch):
 
 
 # ───────── 药 ─────────
-mols = rd("molecules")
+# ChEMBL 把盐型和母体当成两个分子（氟西汀 / 盐酸氟西汀），两者都在已上市名单里，
+# 而作用机制往往只记在其中一个上。这里按母体合并成一个「药」。
+raw_mols = rd("molecules")
+HAVE = {m["molecule_chembl_id"] for m in raw_mols}
+PAR = {}
+for m in raw_mols:
+    p0 = m.get("parent") or m["molecule_chembl_id"]
+    PAR[m["molecule_chembl_id"]] = p0 if p0 in HAVE else m["molecule_chembl_id"]
+
 M = {}
-for m in mols:
-    cid = m["molecule_chembl_id"]
+for m in sorted(raw_mols, key=lambda x: (x["molecule_chembl_id"] != PAR.get(x["molecule_chembl_id"]),
+                                         x["molecule_chembl_id"])):
+    cid = PAR[m["molecule_chembl_id"]]
     nm = (m.get("pref_name") or "").strip()
     if not nm:
-        for s in (m.get("syn") or []):
-            if s:
-                nm = s
-                break
-    if not nm:
-        nm = cid
-    M[cid] = {
-        "id": cid, "en": nm.lower(), "zh": YM.get(nm.lower().strip(), ""),
-        "y": m.get("first_approval") or m.get("usan_year"),
-        "ya": m.get("first_approval"),
-        "type": m.get("molecule_type") or "",
-        "wd": 1 if m.get("withdrawn_flag") else 0,
-        "bb": 1 if m.get("black_box_warning") else 0,
-        "np": 1 if m.get("natural_product") else 0,
-        "pd": 1 if m.get("prodrug") else 0,
-        "oral": 1 if m.get("oral") else 0,
-        "atc": [a for a in (m.get("atc_classifications") or [])],
-        "stem": m.get("usan_stem") or "",
-        "stemd": m.get("usan_stem_definition") or "",
-        "smiles": m.get("smiles"),
-        "mw": m.get("full_mwt"),
-    }
+        nm = next((s for s in (m.get("syn") or []) if s), "") or m["molecule_chembl_id"]
+    r = M.get(cid)
+    if r is None:
+        r = M[cid] = {"id": cid, "en": nm.lower(), "zh": YM.get(nm.lower().strip(), ""),
+                      "y": None, "ya": None, "type": "", "wd": 0, "bb": 0, "np": 0, "pd": 0,
+                      "oral": 0, "atc": [], "stem": "", "stemd": "", "smiles": None, "mw": None,
+                      "salts": 0}
+    r["salts"] += 1
+    for k, f in (("first_approval", "ya"), ("usan_year", None)):
+        pass
+    ya = m.get("first_approval")
+    if ya and (r["ya"] is None or ya < r["ya"]):
+        r["ya"] = ya
+    y = m.get("first_approval") or m.get("usan_year")
+    if y and (r["y"] is None or y < r["y"]):
+        r["y"] = y
+    for k in ("withdrawn_flag", "black_box_warning", "natural_product", "prodrug", "oral"):
+        kk = {"withdrawn_flag": "wd", "black_box_warning": "bb", "natural_product": "np",
+              "prodrug": "pd", "oral": "oral"}[k]
+        if m.get(k):
+            r[kk] = 1
+    for a in (m.get("atc_classifications") or []):
+        if a not in r["atc"]:
+            r["atc"].append(a)
+    if not r["type"] and m.get("molecule_type"):
+        r["type"] = m["molecule_type"]
+    if not r["stem"] and m.get("usan_stem"):
+        r["stem"] = m["usan_stem"]; r["stemd"] = m.get("usan_stem_definition") or ""
+    # 结构式用母体那一条；母体没有结构就用最大的那个
+    if m["molecule_chembl_id"] == cid and m.get("smiles"):
+        r["smiles"] = m["smiles"]; r["mw"] = m.get("full_mwt")
+    elif not r["smiles"] and m.get("smiles"):
+        r["smiles"] = m["smiles"]; r["mw"] = m.get("full_mwt")
+
+print(f"ChEMBL 的已上市分子 {len(raw_mols)} 条，按母体合并成 {len(M)} 个药"
+      f"（{sum(1 for r in M.values() if r['salts'] > 1)} 个有盐型）")
 
 # 撤市原因
 for w in rd("warnings", False):
-    cid = w.get("molecule_chembl_id")
+    cid = PAR.get(w.get("molecule_chembl_id"), w.get("molecule_chembl_id"))
     if cid in M and (w.get("warning_type") or "").lower().startswith("withdraw"):
         M[cid]["wd"] = 1
         M[cid].setdefault("wdy", w.get("warning_year"))
@@ -208,7 +231,7 @@ for w in rd("warnings", False):
 # 适应症（取 max_phase 最高的那几个 MeSH 名）
 ind = collections.defaultdict(set)
 for r in rd("indications", False):
-    cid = r.get("molecule_chembl_id")
+    cid = PAR.get(r.get("molecule_chembl_id"), r.get("molecule_chembl_id"))
     if cid in M and r.get("mesh_heading"):
         ind[cid].add(r["mesh_heading"])
 
@@ -237,9 +260,9 @@ for r in rd("mechanisms"):
     tid = r.get("target_chembl_id")
     # ChEMBL 常把机制记在盐型上，母体编号在 parent_molecule_chembl_id。
     # 先认母体；母体不在已上市名单里，再退回盐型本身。
-    cid = r.get("parent_molecule_chembl_id")
+    cid = PAR.get(r.get("parent_molecule_chembl_id"))
     if cid not in M:
-        cid = r.get("molecule_chembl_id")
+        cid = PAR.get(r.get("molecule_chembl_id"))
     if cid not in M or not tid or tid not in T:
         continue
     act = (r.get("action_type") or "").upper()

@@ -54,6 +54,11 @@ let se = "ion";
 
 /* ── 状态 ── */
 let sel = -1, mode = 1, dose = 2, tau = 12, onlyFree = false, showFz = false, logY = false;
+/* 默认先替读者选一个大家都认得的药，否则下面那张图是空的，旁边几个开关点了也看不出变化 */
+for (const want of ["diazepam", "digoxin", "caffeine", "paracetamol"]) {
+  const i = D.n.findIndex(n => n.toLowerCase() === want);
+  if (i >= 0) { sel = i; break; }
+}
 let anim = 0, animT0 = 0;
 
 const C = S.fit(cv, () => { W = cv.clientWidth; H = cv.clientHeight; draw(); });
@@ -190,6 +195,13 @@ function draw() {
     g.fillText(D.zh[sel] || D.n[sel], x, y - 12 / k);
   }
   g.restore();
+
+  /* 勾了结构式却还没放大，说一句，别让开关看起来没反应 */
+  if (showFz && pz.st.k <= 5) {
+    g.fillStyle = S.tint(I.mo, .55); g.font = "12.5px " + S.HEI;
+    g.textAlign = "center"; g.textBaseline = "top";
+    g.fillText("放大到五倍以上才画得下结构式——滚轮、双指，或者点右下角的 ＋", W / 2, PAD.t + 2);
+  }
 
   /* 轴（不随缩放） */
   g.fillStyle = I.mo2; g.strokeStyle = S.tint(I.mo, .55); g.lineWidth = 1;

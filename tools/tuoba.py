@@ -41,7 +41,17 @@ for f in sorted(glob.glob(os.path.join(RAW, "affinity-[0-9]*.json.gz"))):
     A += json.load(gzip.open(f, "rt", encoding="utf-8"))
 print("亲和力记录", len(A))
 
-mols = {m["molecule_chembl_id"]: m for m in rd("molecules")}
+raw_mols = rd("molecules")
+HAVE = {m["molecule_chembl_id"] for m in raw_mols}
+# 盐型并到母体：ChEMBL 把盐酸氟西汀和氟西汀当两个分子
+PAR = {m["molecule_chembl_id"]: (m.get("parent") if m.get("parent") in HAVE
+                                 else m["molecule_chembl_id"]) for m in raw_mols}
+mols = {}
+for m in sorted(raw_mols, key=lambda x: x["molecule_chembl_id"] != PAR[x["molecule_chembl_id"]]):
+    cid = PAR[m["molecule_chembl_id"]]
+    if cid not in mols or (not (mols[cid].get("pref_name") or "").strip() and (m.get("pref_name") or "").strip()):
+        mols[cid] = m
+print(f"分子 {len(raw_mols)} 条，按母体合并成 {len(mols)} 个药")
 tg = {t["target_chembl_id"]: t for t in rd("targets")}
 pc = {p["protein_class_id"]: p for p in rd("protein_class")}
 comp = {c["component_id"]: c for c in rd("components")}
@@ -75,8 +85,22 @@ for a in A:
     if t.get("target_type") not in OKT:        # 细胞系、组织、未核对的，都不是靶点
         drop[t.get("target_type")] += 1
         continue
-    by[a["m"]].append(a)
+    by[PAR.get(a["m"], a["m"])].append(a)
 print("丢掉的非蛋白条目", drop.most_common())
+
+# 同一个药、同一个靶，盐型和母体的记录合成一条（按记录数加权）
+for m, lst in list(by.items()):
+    agg = {}
+    for a in lst:
+        q = agg.get(a["t"])
+        if q is None:
+            agg[a["t"]] = dict(a)
+        else:
+            n1, n2 = q["n"], a["n"]
+            q["p"] = round((q["p"] * n1 + a["p"] * n2) / (n1 + n2), 2)
+            q["n"] = n1 + n2
+            q["lo"] = min(q["lo"], a["lo"]); q["hi"] = max(q["hi"], a["hi"])
+    by[m] = list(agg.values())
 
 L1 = ["Enzyme", "Membrane receptor", "Ion channel", "Transporter", "Transcription factor",
       "Epigenetic regulator", "Secreted protein", "Surface antigen", "其他"]
@@ -124,7 +148,10 @@ for m, lst in by.items():
     nm = (mols[m].get("pref_name") or "").strip()
     if not nm:
         continue
-    prim = mech.get(m, set())
+    prim = set(mech.get(m, set()))
+    for k, v in PAR.items():                  # 盐型记下的机制也算到母体头上
+        if v == m and k != m:
+            prim |= mech.get(k, set())
     drugs.append({
         "id": m, "en": nm.lower(), "zh": YM.get(nm.lower(), ""),
         "y": mols[m].get("first_approval") or 0,
