@@ -12,8 +12,8 @@ const I = S.INK;
 
 /* ── 坐标：双对数 ── */
 const PAD = { l: 62, r: 26, t: 26, b: 46 };
-const X0 = Math.log10(0.02), X1 = Math.log10(400);     // CL mL/min/kg
-const Y0 = Math.log10(0.02), Y1 = Math.log10(400);     // Vdss L/kg
+const X0 = Math.log10(0.003), X1 = Math.log10(1200);    // CL mL/min/kg
+const Y0 = Math.log10(0.025), Y1 = Math.log10(800);     // Vdss L/kg
 
 let W = 0, H = 0;
 const fx = v => PAD.l + (Math.log10(v) - X0) / (X1 - X0) * (W - PAD.l - PAD.r);
@@ -107,7 +107,7 @@ function draw() {
   g.lineWidth = 1 / k;
   g.font = `${(11 / k).toFixed(2)}px ${S.HEI}`;
   g.textAlign = "left"; g.textBaseline = "bottom";
-  for (const th of [1 / 60, .1, .5, 1, 4, 12, 24, 24 * 3, 24 * 14, 24 * 60]) {
+  for (const th of [1 / 60, .1, .5, 1, 4, 12, 24, 24 * 3, 24 * 14, 24 * 60, 24 * 300]) {
     // Vd = th * CL * 0.06 / ln2
     const f = th * 0.06 / Math.LN2;
     const pts = [];
@@ -116,18 +116,38 @@ function draw() {
     g.setLineDash([5 / k, 4 / k]);
     g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); g.stroke();
     g.setLineDash([]);
-    // 标在线的右端，沿着线斜过来
-    let clL = 10 ** (X1 - .05), vdL = clL * f;
-    if (vdL > 10 ** Y1) { vdL = 10 ** (Y1 - .04); clL = vdL / f; }
-    if (vdL > 10 ** Y0 * 1.2 && clL > 10 ** X0) {
+  }
+  /* 半衰期的标注：线从哪条边出去就标在哪条边上 */
+  {
+    const used = [];
+    for (const th of [1 / 60, .1, .5, 1, 4, 12, 24, 24 * 3, 24 * 14, 24 * 60, 24 * 300]) {
+      const f = th * 0.06 / Math.LN2;
+      // 线是 Vd = CL * f。先看它在上边界（Vd = 10^Y1）对应的 CL
+      let cl = 10 ** Y1 / f, vd = 10 ** Y1;
+      if (cl > 10 ** X1) { cl = 10 ** X1; vd = cl * f; }      // 从右边界出去
+      if (vd < 10 ** Y0 * 1.05) continue;
+      const X = fx(cl), Y = fy(vd);
+      const sx = X * k + pz.st.x, sy = Y * k + pz.st.y;
+      if (sx < PAD.l || sx > W - PAD.r || sy < PAD.t - 6 || sy > H - PAD.b) continue;
+      let bad = false;
+      for (const u of used) if (Math.hypot(u[0] - sx, u[1] - sy) < 58) { bad = true; break; }
+      if (bad) continue;
+      used.push([sx, sy]);
       const a = Math.atan2(fy(100 * f) - fy(f), fx(100) - fx(1));
-      g.fillStyle = S.tint(I.mo, .5);
-      g.save(); g.translate(fx(clL), fy(vdL)); g.rotate(a);
+      g.save();
+      g.setTransform(C.r, 0, 0, C.r, 0, 0);
+      g.translate(sx, sy); g.rotate(a);
+      g.fillStyle = S.tint(I.mo, .52);
+      g.font = "11px " + S.HEI;
       g.textAlign = "right"; g.textBaseline = "bottom";
-      g.fillText("t½ " + hrs(th), 0, -1.5 / k); g.restore();
+      g.shadowColor = S.PAPER; g.shadowBlur = 5;
+      g.fillText("t½ " + hrs(th), -3, -2);
+      g.restore();
+      g.setTransform(C.r, 0, 0, C.r, 0, 0);
+      g.translate(pz.st.x, pz.st.y); g.scale(k, k);
+      g.lineWidth = 1 / k;
     }
   }
-
   /* 坐标网格 */
   g.strokeStyle = S.tint(I.mo, .1); g.lineWidth = .7 / k;
   for (let e = -2; e <= 3; e++) for (const m of [1, 2, 5]) {
@@ -177,7 +197,7 @@ function draw() {
   g.textAlign = "center"; g.textBaseline = "top";
   g.beginPath(); g.moveTo(PAD.l, H - PAD.b); g.lineTo(W - PAD.r, H - PAD.b);
   g.moveTo(PAD.l, H - PAD.b); g.lineTo(PAD.l, PAD.t); g.stroke();
-  const TK = [0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 400];
+  const TK = [0.003, 0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30, 100, 300, 1000];
   for (const v of TK) {
     const p = fx(v) * pz.st.k + pz.st.x;
     if (p > PAD.l - 2 && p < W - PAD.r + 2) {
