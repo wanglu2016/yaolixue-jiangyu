@@ -56,8 +56,13 @@ for c in comp.values():
 
 mech = collections.defaultdict(set)
 for r in rd("mechanisms"):
-    if r.get("molecule_chembl_id") and r.get("target_chembl_id"):
-        mech[r["molecule_chembl_id"]].add(r["target_chembl_id"])
+    t = r.get("target_chembl_id")
+    if not t:
+        continue
+    # 盐型和母体都记上：ChEMBL 的机制常挂在盐型上
+    for k in (r.get("molecule_chembl_id"), r.get("parent_molecule_chembl_id")):
+        if k:
+            mech[k].add(t)
 
 OKT = {"SINGLE PROTEIN", "PROTEIN COMPLEX", "PROTEIN FAMILY", "PROTEIN-PROTEIN INTERACTION",
        "CHIMERIC PROTEIN", "PROTEIN COMPLEX GROUP", "SELECTIVITY GROUP", "PROTEIN NUCLEIC-ACID COMPLEX"}

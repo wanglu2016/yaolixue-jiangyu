@@ -18,6 +18,8 @@ for m in mol:
     for k in ("full_mwt", "alogp", "hba", "hbd", "psa", "rtb", "aromatic_rings", "qed_weighted",
               "cx_logp", "cx_logd", "cx_most_apka", "cx_most_bpka", "heavy_atoms", "num_ro5_violations"):
         r[k] = p.get(k)
+    h = m.get("molecule_hierarchy") or {}
+    r["parent"] = h.get("parent_chembl_id") or m.get("molecule_chembl_id")
     r["syn"] = sorted({(x.get("molecule_synonym") or "").strip()
                        for x in (m.get("molecule_synonyms") or [])
                        if x.get("syn_type") in ("INN", "USAN", "BAN", "JAN", "USP", "FDA", "ATC")})[:8]

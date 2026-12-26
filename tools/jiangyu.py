@@ -234,7 +234,12 @@ mech = collections.defaultdict(list)       # target -> [(mol, action)]
 mol2t = collections.defaultdict(list)      # mol -> [(target, action)]
 ACT = {}
 for r in rd("mechanisms"):
-    cid, tid = r.get("molecule_chembl_id"), r.get("target_chembl_id")
+    tid = r.get("target_chembl_id")
+    # ChEMBL 常把机制记在盐型上，母体编号在 parent_molecule_chembl_id。
+    # 先认母体；母体不在已上市名单里，再退回盐型本身。
+    cid = r.get("parent_molecule_chembl_id")
+    if cid not in M:
+        cid = r.get("molecule_chembl_id")
     if cid not in M or not tid or tid not in T:
         continue
     act = (r.get("action_type") or "").upper()
