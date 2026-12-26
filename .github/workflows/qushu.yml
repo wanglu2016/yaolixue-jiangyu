@@ -7,7 +7,7 @@ jobs:
   ji:
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    strategy: { fail-fast: false, matrix: { s: [yao, badian] } }
+    strategy: { fail-fast: false, matrix: { s: [fenzi4, jizhi, shiying, jinggao, badian, zujian] } }
     steps:
       - uses: actions/checkout@v4
       - run: PYTHONPATH=tools/qushu python3 tools/qushu/${{ matrix.s }}.py

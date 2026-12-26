@@ -1491,3 +1491,307 @@ coenzyme q10	辅酶 Q10
 levocarnitine	左卡尼汀
 glutathione	谷胱甘肽
 acetylcysteine effervescent	乙酰半胱氨酸
+
+## 别名与异拼（美式拼法、旧名、带位号的写法）
+acyclovir	阿昔洛韦
+cyclosporine	环孢素
+cephalexin	头孢氨苄
+cephradine	头孢拉定
+cephalothin	头孢噻吩
+cephaloridine	头孢噻啶
+cephapirin	头孢匹林
+cephacetrile	头孢乙腈
+chlorpheniramine	氯苯那敏
+rifampin	利福平
+isoniazide	异烟肼
+torsemide	托拉塞米
+leuprolide	亮丙瑞林
+norfloxacine	诺氟沙星
+busulphan	白消安
+glycopyrrolate	格隆溴铵
+glycopyrrolate bromide	格隆溴铵
+folinic acid	亚叶酸
+levoleucovorin	左亚叶酸钙
+clodronate	氯膦酸
+alendronate	阿仑膦酸
+tiludronate	替鲁膦酸
+incadronate	英卡膦酸
+desferrioxamine	去铁胺
+azacytidine	阿扎胞苷
+fluorouracil, 5-	氟尿嘧啶
+mercaptopurine, 6-	巯嘌呤
+acetylcysteine, n-	乙酰半胱氨酸
+aminosalicylic acid, 5-	美沙拉嗪
+aminocaproic acid, 6-	氨基己酸
+aminohexanoic acid, 6-	氨基己酸
+penicillamine, d-	青霉胺
+methylprednisolone sodium succinate	甲泼尼龙琥珀酸钠
+beclomethasone dipropionate	倍氯米松
+fluticasone propionate	氟替卡松
+fluticasone furoate	氟替卡松
+mometasone furoate	莫米松
+triamcinolone acetonide	曲安奈德
+flunisolide	氟尼缩松
+fluocortolone	氟可龙
+hydroflumethiazide	氢氟噻嗪
+demethylchlortetracycline	地美环素
+chlortetracycline	金霉素
+rolitetracycline	罗利环素
+oleandomycin	竹桃霉素
+rosaramicin	罗沙米星
+vecuronium bromide	维库溴铵
+gallamine triethiodide	加拉碘铵
+metocurine	甲筒箭毒碱
+doxacurium	多库氯铵
+pipecuronium	哌库溴铵
+alcuronium	阿库氯铵
+distigmine	地斯的明
+pralidoxime	氯解磷定
+toxogonin	双复磷
+tacrine	他克林
+galanthamine	加兰他敏
+
+## 补：泌尿、前列腺、α 受体
+prazosin	哌唑嗪
+terazosin	特拉唑嗪
+doxazosin	多沙唑嗪
+alfuzosin	阿夫唑嗪
+tamsulosin	坦索罗辛
+silodosin	赛洛多辛
+naftopidil	萘哌地尔
+bunazosin	布那唑嗪
+urapidil	乌拉地尔
+phentolamine	酚妥拉明
+phenoxybenzamine	酚苄明
+oxybutynin	奥昔布宁
+tolterodine	托特罗定
+solifenacin	索利那新
+darifenacin	达非那新
+imidafenacin	咪达那新
+propiverine	丙哌维林
+trospium	曲司氯铵
+fesoterodine	非索罗定
+mirabegron	米拉贝隆
+vibegron	维贝格龙
+desmopressin acetate	醋酸去氨加压素
+sildenafil citrate	枸橼酸西地那非
+vardenafil	伐地那非
+avanafil	阿伐那非
+udenafil	乌地那非
+
+## 补：抗菌与抗病毒的长尾
+cefamandole	头孢孟多
+cefotiam	头孢替安
+cefmenoxime	头孢甲肟
+cefodizime	头孢地嗪
+cefonicid	头孢尼西
+ceforanide	头孢雷特
+cefpiramide	头孢匹胺
+cefbuperazone	头孢布宗
+cefsulodin	头孢磺啶
+ceftizoxime	头孢唑肟
+cefetamet	头孢他美
+cefroxadine	头孢沙定
+cefozopran	头孢唑兰
+cefoselis	头孢噻利
+cefclidin	头孢克定
+cefazedone	头孢唑啉钠类
+cefatrizine	头孢曲嗪
+moxalactam	拉氧头孢
+carumonam	卡芦莫南
+ritipenem	利替培南
+sulbenicillin	磺苄西林
+apalcillin	阿帕西林
+aspoxicillin	阿扑西林
+phenethicillin	非奈西林
+amdinocillin	美西林
+arbekacin	阿贝卡星
+dibekacin	地贝卡星
+micronomicin	小诺米星
+isepamicin	异帕米星
+sisomicin	西索米星
+ribostamycin	核糖霉素
+astromicin	阿司米星
+enoxacin	依诺沙星
+pefloxacin	培氟沙星
+fleroxacin	氟罗沙星
+trovafloxacin	曲伐沙星
+clinafloxacin	克林沙星
+garenoxacin	加雷沙星
+pazufloxacin	帕珠沙星
+antofloxacin	安妥沙星
+finafloxacin	非那沙星
+pipemidic acid	吡哌酸
+dalfopristin	达福普汀
+quinupristin	奎奴普丁
+lefamulin	来法莫林
+retapamulin	瑞他帕林
+thiamphenicol glycinate	甘氨酸甲砜霉素
+fusidate sodium	夫西地酸钠
+adefovir	阿德福韦
+tenofovir	替诺福韦
+zalcitabine	扎西他滨
+oseltamivir acid	奥司他韦羧酸
+paritaprevir	帕立瑞韦
+danoprevir	达诺瑞韦
+asunaprevir	阿舒瑞韦
+beclabuvir	贝克布韦
+genaconazole	吉那康唑
+fosfluconazole	磷氟康唑
+
+## 补：心血管、神经、其他常见
+isradipine	伊拉地平
+mibefradil	米贝拉地尔
+gallopamil	加洛帕米
+bepridil	苄普地尔
+moxonidine	莫索尼定
+rilmenidine	利美尼定
+methyldopa	甲基多巴
+fenoldopam	非诺多泮
+etilefrine	依替福林
+ritodrine	利托君
+metaproterenol	奥西那林
+xamoterol	扎莫特罗
+alprenolol	阿普洛尔
+oxprenolol	氧烯洛尔
+bufuralol	布非洛尔
+mepindolol	美吲洛尔
+talinolol	他林洛尔
+dilevalol	地来洛尔
+tocainide	妥卡尼
+cibenzoline	西苯唑啉
+encainide	恩卡尼
+lorcainide	劳卡尼
+ajmaline	阿义马林
+nifekalant	尼非卡兰
+azimilide	阿齐利特
+enoximone	依诺昔酮
+pimobendan	匹莫苯丹
+olprinone	奥普力农
+piretanide	吡咯他尼
+sulfinpyrazone	磺吡酮
+lesinurad	雷西纳德
+fomepizole	甲吡唑
+tiopronin	硫普罗宁
+pentoxifylline	己酮可可碱
+naftidrofuryl	萘呋胺
+buflomedil	丁咯地尔
+vinpocetine	长春西汀
+fasudil	法舒地尔
+edaravone dexborneol	依达拉奉右莰醇
+dalfampridine	达方吡啶
+nefopam	奈福泮
+meptazinol	美普他酚
+levorphanol	左啡诺
+ketobemidone	凯托米酮
+piritramide	吡利度胺
+dextromoramide	右吗拉胺
+propoxyphene	丙氧芬
+tilidine	替利定
+oliceridine	奥赛利定
+flupirtine	氟吡汀
+meprobamate	甲丙氨酯
+chlormethiazole	氯美噻唑
+hexobarbital	己巴比妥
+pentobarbital	戊巴比妥
+bromazepam	溴西泮
+lormetazepam	氯甲西泮
+flunitrazepam	氟硝西泮
+brotizolam	溴替唑仑
+delorazepam	地洛西泮
+desmethyldiazepam	去甲西泮
+clorazepate	氯拉䓬酸
+remimazolam	瑞马唑仑
+dexmedetomidine	右美托咪定
+eltanolone	孕烷醇酮
+phencyclidine	苯环利定
+methamphetamine	甲基苯丙胺
+dexfenfluramine	右芬氟拉明
+zimelidine	齐美利定
+nomifensine	诺米芬辛
+viloxazine	维洛沙秦
+trimipramine	曲米帕明
+levomepromazine	左美丙嗪
+promazine	丙嗪
+prochlorperazine	丙氯拉嗪
+chlorprothixene	氯普噻吨
+melperone	美哌隆
+benperidol	苯哌利多
+remoxipride	瑞莫必利
+raclopride	雷氯必利
+nefazodone	奈法唑酮
+ritanserin	利坦色林
+ketanserin	酮色林
+biperiden	比哌立登
+procyclidine	丙环定
+lisuride	麦角乙脲
+methylergometrine	甲基麦角新碱
+metergoline	美舍吉林
+noscapine	那可丁
+antipyrine	安替比林
+diflunisal	二氟尼柳
+fenoprofen	非诺洛芬
+tiaprofenic acid	噻洛芬酸
+indoprofen	吲哚洛芬
+carprofen	卡洛芬
+suprofen	舒洛芬
+isoxicam	伊索昔康
+azapropazone	阿扎丙宗
+bromfenac	溴芬酸
+proquazone	丙喹宗
+cyclizine	赛克力嗪
+antazoline	安他唑啉
+levocabastine	左卡巴斯汀
+dimetindene	地美茚定
+carebastine	卡瑞斯汀
+pirenzepine	哌仑西平
+bromopride	溴必利
+alizapride	阿立必利
+ondansetron hydrochloride	盐酸昂丹司琼
+chenodeoxycholic acid	鹅去氧胆酸
+diprophylline	二羟丙茶碱
+enprofylline	恩丙茶碱
+cilomilast	西洛司特
+verlukast	维鲁司特
+fenspiride	芬司匹利
+ambroxol hydrochloride	盐酸氨溴索
+phylloquinone	维生素 K1
+carnitine	左卡尼汀
+oxiracetam	奥拉西坦
+mildronate	米屈肼
+metadoxine	美他多辛
+pidotimod	匹多莫德
+estramustine phosphate	磷酸雌莫司汀
+homoharringtonine	高三尖杉酯碱
+amsacrine	安吖啶
+pixantrone	匹杉琼
+treosulfan	曲奥舒凡
+trimetrexate	三甲曲沙
+flavopiridol	夫拉平度
+semaxanib	semaxanib
+tipifarnib	替吡法尼
+valspodar	伐司朴达
+zotarolimus	佐他莫司
+tanespimycin	坦螺旋霉素
+verteporfin	维替泊芬
+iohexol	碘海醇
+iopamidol	碘帕醇
+iopromide	碘普罗胺
+ioversol	碘佛醇
+iodixanol	碘克沙醇
+iomeprol	碘美普尔
+iotrolan	碘曲仑
+iopentol	碘喷托
+diatrizoic acid	泛影酸
+iothalamic acid	碘他拉酸
+metrizoate	甲泛影酸
+gadopentetate	钆喷酸
+gadoteridol	钆特醇
+gadobutrol	钆布醇
+gadodiamide	钆双胺
+gadobenate	钆贝酸
+gadoxetate	钆塞酸
+gadoversetamide	钆弗塞胺
+indocyanine green	吲哚菁绿
+fluorescein	荧光素
+perflutren	全氟丙烷

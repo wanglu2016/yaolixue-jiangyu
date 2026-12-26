@@ -1,0 +1,26 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><title>t</title>
+<style>body{margin:0;background:#f2eee3}canvas{display:block}</style>
+<canvas id=c width=1500 height=860></canvas>
+<script src="assets/d-fenzi-test.js"></script><script src="assets/fenzi.js"></script>
+<script>
+const names={CHEMBL25:'阿司匹林',CHEMBL112:'对乙酰氨基酚',CHEMBL521:'布洛芬',CHEMBL1201585:'曲妥珠单抗',
+CHEMBL941:'伊马替尼',CHEMBL1200766:'紫杉醇',CHEMBL70:'地西泮',CHEMBL1737:'顺铂',
+CHEMBL1201247:'胰岛素',CHEMBL192:'西地那非',CHEMBL1200692:'多柔比星',CHEMBL389621:'奥美拉唑'};
+const g=c.getContext('2d');g.fillStyle='#f2eee3';g.fillRect(0,0,1500,860);
+FZ.init();
+const ids=window.FENZI.id;
+// 挑十二个画大的，再画一排很小的
+const pick=['CHEMBL25','CHEMBL112','CHEMBL521','CHEMBL941','CHEMBL192','CHEMBL70','CHEMBL389621','CHEMBL1200766'].filter(i=>FZ.has(i));
+let k=0;
+for(const id of pick){const cx=190+(k%4)*350, cy=150+Math.floor(k/4)*260;
+  g.strokeStyle='#ccc';g.strokeRect(cx-160,cy-110,320,220);
+  const m=FZ.get(id); const u=Math.min(300/(m.w+2.2),200/(m.h+2.2));
+  FZ.draw(g,id,cx,cy,u,{color:'#221e19'}); 
+  g.fillStyle='#888';g.font='13px sans-serif';g.textAlign='center';g.fillText(id+'  u='+u.toFixed(1),cx,cy+124);k++}
+// 小尺寸一排
+for(let i=0;i<22;i++){const id=ids[i*37];const m=FZ.get(id);const u=9;
+  FZ.draw(g,id,60+i*66,660,u,{color:'#221e19'});}
+for(let i=0;i<22;i++){const id=ids[i*37];const u=4.2;
+  FZ.draw(g,id,60+i*66,790,u,{color:'#2a4a6e'});}
+document.title='ok';
+</script></html>
